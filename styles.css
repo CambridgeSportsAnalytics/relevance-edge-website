@@ -1,11 +1,12 @@
 :root {
   --paper: #F5F2EC;
   --ink: #252322;
-  --dark: #281517;
+  --cover-red: #721215;
   --red: #AA2B30;
   --cta: #90282B;
   --cta-hover: #631D20;
   --gold: #D4A782;
+  --gold-light: #E8C39F;
   --stone: #E9E3DB;
   --muted: #6D625E;
   --rule: #D6CFC6;
@@ -205,22 +206,26 @@ h3 { font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
 .section p { max-width: 62ch; color: var(--muted); }
 
 /* Premise */
-.premise { background: var(--dark); color: var(--paper); overflow: hidden; }
+.premise { background: var(--cover-red); color: var(--paper); overflow: hidden; }
 .premise-inner { position: relative; isolation: isolate; }
-.premise .label, .engine .label { color: #CDBFB5; }
-.premise .label .num, .engine .label .num { color: var(--gold); }
-.premise .label::before, .engine .label::before { background: var(--gold); }
-.premise h2 em { font-style: normal; color: var(--gold); }
+.premise .label { color: #E9D3CB; }
+.engine .label { color: #CDBFB5; }
+.premise .label .num { color: var(--gold-light); }
+.engine .label .num { color: var(--gold); }
+.premise .label::before { background: var(--gold-light); }
+.engine .label::before { background: var(--gold); }
+.premise h2 em { font-style: normal; color: var(--gold-light); }
 .premise-copy { display: grid; gap: 18px; max-width: 62ch; }
 .premise .lede { color: var(--paper); font-size: clamp(19px, 2vw, 23px); line-height: 1.45; letter-spacing: -.01em; }
-.premise p, .engine p { color: #DED0C7; }
+.premise p { color: #F1E3DC; }
+.engine p { color: #DED0C7; }
 .linework {
   position: absolute;
   right: 0;
   bottom: -40px;
   z-index: -1;
   width: 42%;
-  color: var(--gold);
+  color: var(--gold-light);
   opacity: .2;
   pointer-events: none;
 }
