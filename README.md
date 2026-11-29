@@ -1,73 +1,83 @@
 # The Relevance Edge website
 
-Static landing page for *The Relevance Edge: A New Science of Sports Prediction* (Wiley, 2027) by Megan Czasonis, Mark Kritzman, Cel Kulasekaran and David Turkington.
+This is the home page for our book, *The Relevance Edge: A New Science of Sports Prediction*, coming from Wiley in April 2027. It lives at <https://relevance-edge.csanalytics.io/>, and it's also where the QR code in print materials will send people.
 
-Canonical URL: <https://relevance-edge.csanalytics.io/>
+We kept it simple on purpose: one HTML page and one stylesheet. There's no framework and nothing to build, so anyone on the team can open `index.html`, change a sentence and push.
 
-Plain HTML and CSS. No framework, JavaScript runtime or build step.
+## What's in here
 
-```text
-index.html               Page markup, metadata and JSON-LD
-styles.css               All styles and design tokens
-assets/book-cover.jpg    Wiley cover (691 x 1024), shown unaltered
-assets/social-card.png   1200 x 630 Open Graph / Twitter image
-assets/favicon.svg       Favicon
-tools/social-card.html   Template used to render social-card.png
-CNAME                    Custom domain for GitHub Pages
-.nojekyll                Serve files as-is on GitHub Pages
-```
+- `index.html` is the whole page, including the title, description and share preview tags at the top.
+- `styles.css` has all the styling. The colors are defined at the top, pulled from the book cover.
+- `assets/book-cover.jpg` is the cover Wiley gave us. Please don't edit or crop it.
+- `assets/social-card.png` is the image people see when the link is shared on LinkedIn, Slack, iMessage and so on.
+- `tools/social-card.html` is the page we screenshot to make that social card.
+- `CNAME` and `.nojekyll` are small files GitHub Pages needs. You can leave them alone.
 
-## Local preview
+## Looking at it on your machine
+
+You don't need to commit anything to see your changes. From this folder, run:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/>.
+Open <http://localhost:8000/>, then save and refresh as you go. Press Ctrl+C in the terminal when you're done.
 
-## Content sources
+If you want to check it on your phone, run `python3 -m http.server 8000 --bind 0.0.0.0` instead. Then open `http://<your-laptop-ip>:8000/` on a phone that's on the same Wi-Fi. On a Mac, `ipconfig getifaddr en0` gives you the IP.
 
-Book details, synopsis themes, the table of contents, the audience list and author roles come from the Wiley product page and the Amazon listing as of November 2026. Re-check them before launch and whenever the book moves from preorder to purchase:
+## Keeping the details right
 
-- Wiley: <https://www.wiley.com/en-us/shop/general-introductory-business-management/the-relevance-edge-a-new-science-of-sports-prediction-p-9781394484195>
-- Amazon: <https://www.amazon.com/dp/1394484194>
+The book details on the page come from the [Wiley listing](https://www.wiley.com/en-us/shop/general-introductory-business-management/the-relevance-edge-a-new-science-of-sports-prediction-p-9781394484195) and the [Amazon listing](https://www.amazon.com/dp/1394484194): the format, page count, publication date, ISBN and table of contents. If either listing changes, please update the page to match.
 
-When the book ships, change the "Preorder" button labels in `index.html` (header, hero and order section) and the "Available April 2027" heading.
+The descriptive copy is Wiley's own wording, taken word for word from their product description. That covers the line under the subtitle, the premise paragraphs, the "What readers will learn" list, the contents and "Who it's for" paragraphs, and the introduction in the authors section. Please keep it in step with Wiley rather than rewording it. If Wiley updates their description, copy the new text across. The headings and short labels are ours, so feel free to adjust those.
 
-## Replacing assets
+When the book actually ships, a few things need to change in `index.html`:
 
-**Cover.** Replace `assets/book-cover.jpg` with a publisher-approved high-resolution file. If the dimensions change, update the `width` and `height` attributes on the hero `<img>` and in `tools/social-card.html`. Keep the aspect ratio and do not edit the artwork.
+- the "Preorder" button in the header, and the "Preorder from Wiley" and "Preorder on Amazon" buttons, which appear twice
+- the "Available April 2027" heading near the bottom
+- the "Hardcover · Wiley · April 2027" line under the hero buttons, if the date moves
 
-**Social card.** Regenerate `assets/social-card.png` whenever the cover or title text changes. Serve the site locally, open `http://localhost:8000/tools/social-card.html` in a 1200 x 630 viewport and screenshot it, for example with Chrome DevTools device mode or Playwright:
+We only put things on the page that we can stand behind. Bios, author photos, endorsements and excerpts are welcome additions once they're approved, but please don't add placeholders in the meantime.
 
-```js
-await page.setViewportSize({ width: 1200, height: 630 });
-await page.goto('http://localhost:8000/tools/social-card.html');
-await page.screenshot({ path: 'assets/social-card.png' });
-```
+## Swapping in a new cover
 
-## Deploying to GitHub Pages
+If Wiley sends a higher-resolution cover, replace `assets/book-cover.jpg` with it. If the size is different from 691 × 1024, update the `width` and `height` on the cover image in `index.html` and in `tools/social-card.html` so the page doesn't jump while loading.
 
-1. Push to the repository's `main` branch.
-2. In **Settings > Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`.
-3. Confirm the default `https://<owner>.github.io/<repo>/` URL renders. All asset paths are relative, so the repository subpath works.
-4. Under **Custom domain**, enter `relevance-edge.csanalytics.io` (the `CNAME` file already contains it). Verify the domain for the GitHub account or organization if prompted.
-5. At the DNS provider for `csanalytics.io`, add a `CNAME` record for `relevance-edge` pointing to `cambridgesportsanalytics.github.io` (the owner of `CambridgeSportsAnalytics/relevance-edge-website`; no protocol, no repository path). Leave unrelated records untouched.
-6. Once GitHub has provisioned the certificate, enable **Enforce HTTPS**.
-7. Check the canonical URL, `https://relevance-edge.csanalytics.io/assets/social-card.png`, and every outbound link.
+After that, remake the social card so the link previews match:
 
-Reference: [Configuring a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+1. Start the local server as above.
+2. Open <http://localhost:8000/tools/social-card.html> in Chrome.
+3. In DevTools device mode, set the size to 1200 × 630 and use "Capture screenshot".
+4. Save the result over `assets/social-card.png`.
 
-## Optional short URL for the QR code
+## Putting it live
 
-`book.csanalytics.io` should be a separate HTTP 302 redirect to `https://relevance-edge.csanalytics.io/`, served by an HTTPS-capable redirect service such as Cloudflare Redirect Rules or existing AWS infrastructure (for example CloudFront with a CloudFront Function, or an S3 website redirect behind CloudFront). DNS alone cannot redirect, and adding a second custom domain to this Pages site is not a substitute.
+The site is hosted with GitHub Pages from the `CambridgeSportsAnalytics/relevance-edge-website` repo. The first time around:
 
-- Preserve query strings if campaign attribution is wanted.
-- Send `Cache-Control: no-store` where supported, so the target can change later.
-- Test both `http://` and `https://` and confirm there is no redirect loop.
+1. Push to `main`.
+2. In the repo, go to **Settings > Pages**, pick **Deploy from a branch**, then choose `main` and `/ (root)`.
+3. Check that the default GitHub Pages address loads correctly before touching the domain.
+4. In the same settings page, set the custom domain to `relevance-edge.csanalytics.io`. The `CNAME` file in this repo already has it.
+5. Wherever we manage DNS for `csanalytics.io`, add a CNAME record named `relevance-edge` that points to `cambridgesportsanalytics.github.io`. Don't change any of the other records.
+6. Give GitHub a little while to issue the certificate, then turn on **Enforce HTTPS**.
+7. Open the live site, click through every link, and paste the URL into Slack or LinkedIn to make sure the preview shows the social card.
 
-Generate the print QR code only after the short URL resolves correctly over HTTPS. Use strong dark-on-light contrast, a four-module quiet zone and vector export, and test a printed proof with several phones.
+GitHub's own guide is here if anything looks different: [Configuring a custom domain for your GitHub Pages site](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
+
+After that first setup, any push to `main` updates the live site within a minute or two.
+
+## The short link for the QR code
+
+For print, we'd like the QR code to point at something short like `book.csanalytics.io` that forwards to the main site. That way we can change where it goes later without reprinting anything.
+
+That forwarding has to be a real redirect (a 302 to `https://relevance-edge.csanalytics.io/`) set up in Cloudflare or our AWS setup. A DNS record on its own can't do it. Please don't add it as a second custom domain on this GitHub Pages site either. A few things to get right:
+
+- Keep any `?` tracking parameters on the link if we want to know where scans came from.
+- Mark the redirect as not cacheable, so changing it later takes effect right away.
+- Try it with both `http://` and `https://`.
+
+Only make the QR code once the short link works. Print a test copy and scan it with a few different phones before it goes anywhere official.
 
 ## Analytics
 
-None is included. If approved later, prefer privacy-conscious measurement of landing visits and outbound retailer clicks, and do not report clicks as sales.
+There aren't any yet. If we decide to add some, let's keep it privacy-friendly and limited to visits and clicks on the retailer links. A click on "Preorder" isn't a sale, so let's not report it as one.
