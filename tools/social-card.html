@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Social card template</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; }
+    .card {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 72px;
+      align-items: center;
+      height: 630px;
+      padding: 0 96px;
+    }
+    .card h1 { font-size: 104px; margin: 22px 0 18px; }
+    .card .subtitle { font-size: 32px; max-width: none; }
+    .card .byline { font-size: 18px; margin-top: 18px; }
+    .card .cover { width: 300px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div>
+      <p class="eyebrow hero-eyebrow">Wiley · April 2027</p>
+      <h1>The <br>Relevance <br><span>Edge</span></h1>
+      <p class="subtitle">A New Science of Sports Prediction</p>
+      <p class="byline">Megan Czasonis · Mark Kritzman · Cel Kulasekaran · David Turkington</p>
+    </div>
+    <figure class="cover"><img src="../assets/book-cover.jpg" width="691" height="1024" alt=""></figure>
+  </div>
+</body>
+</html>
